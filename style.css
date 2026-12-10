@@ -1,0 +1,279 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #23332d;
+  background: #e9f4ed;
+  font-family: system-ui, sans-serif;
+}
+
+.game {
+  width: min(900px, 100%);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 6px;
+  color: #245c45;
+}
+
+.hint {
+  margin: 0 0 20px;
+  color: #52665c;
+}
+
+.scene {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  background: linear-gradient(#9cddf4 0 58%, #a9d887 58% 100%);
+  box-shadow: 0 10px 28px #274d3820;
+}
+
+.sun {
+  position: absolute;
+  top: 28px;
+  right: 70px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #ffe27a;
+}
+
+.hill {
+  position: absolute;
+  bottom: 105px;
+  width: 420px;
+  height: 150px;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+  left: -80px;
+  background: #70b978;
+}
+
+.hill-front {
+  right: -80px;
+  bottom: 95px;
+  background: #5da968;
+}
+
+.station {
+  position: absolute;
+  z-index: 2;
+  right: 70px;
+  bottom: 105px;
+  width: 125px;
+  height: 95px;
+}
+
+.station-roof {
+  height: 28px;
+  background: #a64f3c;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.station-building {
+  position: relative;
+  height: 65px;
+  padding-top: 8px;
+  background: #f3d9a5;
+  border: 3px solid #7a5839;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 49px;
+  width: 24px;
+  height: 38px;
+  background: #865c3e;
+}
+
+.track {
+  position: absolute;
+  z-index: 3;
+  right: -20px;
+  bottom: 48px;
+  left: -20px;
+  height: 60px;
+}
+
+.sleepers {
+  position: absolute;
+  inset: 5px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 18px,
+    #785b3e 18px 26px,
+    transparent 26px 42px
+  );
+}
+
+.rails {
+  position: absolute;
+  top: 12px;
+  right: 0;
+  left: 0;
+  height: 36px;
+  border-top: 7px solid #59656a;
+  border-bottom: 7px solid #59656a;
+}
+
+.train {
+  position: absolute;
+  z-index: 4;
+  bottom: 105px;
+  left: 8%;
+  width: 300px;
+  height: 82px;
+  transition: filter 0.2s;
+}
+
+.engine,
+.wagon {
+  position: absolute;
+  bottom: 12px;
+  height: 48px;
+  border: 4px solid #354d47;
+  background: #e96d4d;
+}
+
+.wagon {
+  width: 75px;
+  border-radius: 8px 8px 4px 4px;
+}
+
+.wagon-last {
+  left: 0;
+  background: #f0b84c;
+}
+
+.wagon-middle {
+  left: 82px;
+  background: #61a9a0;
+}
+
+.engine {
+  right: 0;
+  width: 125px;
+  border-radius: 10px 18px 5px 5px;
+  background: #df5945;
+}
+
+.boiler {
+  position: absolute;
+  top: 5px;
+  left: 20px;
+  width: 67px;
+  height: 30px;
+  border-radius: 18px;
+  background: #f4a24e;
+}
+
+.cab {
+  position: absolute;
+  top: -17px;
+  left: 2px;
+  width: 38px;
+  height: 26px;
+  border: 4px solid #354d47;
+  background: #f4a24e;
+}
+
+.front {
+  position: absolute;
+  right: -13px;
+  bottom: 0;
+  width: 20px;
+  height: 27px;
+  border-radius: 0 10px 2px 0;
+  background: #354d47;
+}
+
+.smoke {
+  position: absolute;
+  top: -28px;
+  left: 51px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 10px -12px 0 2px #ffffffaa, -5px -17px 0 1px #ffffff88;
+}
+
+.wheel {
+  position: absolute;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  border: 5px solid #354d47;
+  border-radius: 50%;
+  background: #f3d9a5;
+}
+
+.wheel-one { left: 48px; }
+.wheel-two { left: 126px; }
+.wheel-three { right: 24px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: #327456;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #245c45;
+}
+
+button:focus-visible {
+  outline: 3px solid #f0b84c;
+  outline-offset: 3px;
+}
+
+.status {
+  min-height: 24px;
+  color: #52665c;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .scene {
+    height: 300px;
+  }
+
+  .station {
+    right: 24px;
+    transform: scale(0.8);
+    transform-origin: bottom right;
+  }
+
+  .train {
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+}
