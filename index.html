@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Маленькая железная дорога</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <h1>Маленькая железная дорога</h1>
+    <p class="hint">Управляй поездом: скорость и направление — кнопками ниже.</p>
+
+    <section class="scene" aria-label="Игровое поле">
+      <div class="sun"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+      <div class="station">
+        <div class="station-roof"></div>
+        <div class="station-building">
+          <span>СТАНЦИЯ</span>
+          <div class="door"></div>
+        </div>
+      </div>
+      <div class="track">
+        <div class="sleepers"></div>
+        <div class="rails"></div>
+      </div>
+      <div class="train" id="train" aria-label="Поезд">
+        <div class="wagon wagon-last"></div>
+        <div class="wagon wagon-middle"></div>
+        <div class="engine">
+          <div class="smoke"></div>
+          <div class="cab"></div>
+          <div class="boiler"></div>
+          <div class="front"></div>
+        </div>
+        <div class="wheel wheel-one"></div>
+        <div class="wheel wheel-two"></div>
+        <div class="wheel wheel-three"></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Управление">
+      <button id="slower" type="button">− Медленнее</button>
+      <button id="toggle" type="button">⏸ Пауза</button>
+      <button id="faster" type="button">+ Быстрее</button>
+      <button id="reverse" type="button">↔ Сменить направление</button>
+    </section>
+
+    <p class="status" id="status" aria-live="polite">Скорость: 1</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
