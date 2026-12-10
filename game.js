@@ -1,67 +1,66 @@
 const train = document.querySelector("#train");
 const status = document.querySelector("#status");
-const slowerButton = document.querySelector("#slower");
-const fasterButton = document.querySelector("#faster");
-const toggleButton = document.querySelector("#toggle");
-const reverseButton = document.querySelector("#reverse");
+const pauseButton = document.querySelector("#toggle");
 
-let position = 8;
+let x = 8;
+let y = 43;
 let speed = 1;
 let direction = 1;
 let playing = true;
-let previousTime = 0;
+let lastTime = 0;
 
-function updateStatus() {
-  const directionText = direction > 0 ? "вправо" : "влево";
-  status.textContent = `Скорость: ${speed} · Направление: ${directionText}`;
+function showStatus() {
+  const way = direction > 0 ? "вправо" : "влево";
+  status.textContent = `Скорость: ${speed} · Направление: ${way}`;
 }
 
 function animate(time) {
-  if (playing && previousTime) {
-    const elapsed = Math.min((time - previousTime) / 1000, 0.05);
-    const sceneWidth = train.parentElement.clientWidth;
+  if (playing && lastTime) {
+    const delta = Math.min((time - lastTime) / 1000, 0.05);
+    const mapWidth = train.parentElement.clientWidth;
     const trainWidth = train.offsetWidth;
-    const maxPosition = Math.max(0, 100 - (trainWidth / sceneWidth) * 100);
+    const maxX = 100 - (trainWidth / mapWidth) * 100;
 
-    position += direction * speed * elapsed * 8;
+    x += direction * speed * delta * 7;
 
-    if (position >= maxPosition) {
-      position = maxPosition;
+    if (x >= maxX) {
+      x = maxX;
       direction = -1;
-      updateStatus();
-    } else if (position <= 0) {
-      position = 0;
+      showStatus();
+    } else if (x <= 0) {
+      x = 0;
       direction = 1;
-      updateStatus();
+      showStatus();
     }
 
-    train.style.left = `${position}%`;
+    train.style.left = `${x}%`;
+    train.style.top = `${y}%`;
     train.style.transform = direction < 0 ? "scaleX(-1)" : "scaleX(1)";
   }
 
-  previousTime = time;
+  lastTime = time;
   requestAnimationFrame(animate);
 }
 
-slowerButton.addEventListener("click", () => {
+document.querySelector("#slower").addEventListener("click", () => {
   speed = Math.max(0, speed - 1);
-  updateStatus();
+  showStatus();
 });
 
-fasterButton.addEventListener("click", () => {
+document.querySelector("#faster").addEventListener("click", () => {
   speed = Math.min(5, speed + 1);
-  updateStatus();
+  showStatus();
 });
 
-toggleButton.addEventListener("click", () => {
+pauseButton.addEventListener("click", () => {
   playing = !playing;
-  toggleButton.textContent = playing ? "⏸ Пауза" : "▶ Продолжить";
+  pauseButton.textContent = playing ? "Ⅱ Пауза" : "▶ Продолжить";
 });
 
-reverseButton.addEventListener("click", () => {
+document.querySelector("#reverse").addEventListener("click", () => {
   direction *= -1;
-  updateStatus();
+  showStatus();
 });
 
-updateStatus();
+showStatus();
 requestAnimationFrame(animate);
